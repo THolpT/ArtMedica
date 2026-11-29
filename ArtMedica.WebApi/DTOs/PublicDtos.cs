@@ -41,8 +41,7 @@ public class ServiceDto
     public string DisplayTitle { get; set; } = null!;
     public string TechnicalTitle { get; set; } = null!;
     public string? Description { get; set; }
-    public string? Preparation { get; set; }
-    public string? Types { get; set; }
+    public string? Content { get; set; }
     public Guid SubcategoryId { get; set; }
 }
 

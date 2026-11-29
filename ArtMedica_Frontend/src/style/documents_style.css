@@ -1,0 +1,200 @@
+.documents-page {
+  padding: 40px 0 80px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1a1a1a;
+  background-color: #fff;
+}
+
+.container {
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.breadcrumbs {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 30px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.separator { font-size: 12px; }
+.current   { color: #1a1a1a; }
+
+.page-header {
+  margin-bottom: 40px;
+}
+.page-title {
+  font-size: 36px;
+  font-weight: 400;
+  color: #8FA3D3;
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.page-title::after {
+  content: '↗';
+  font-size: 24px;
+  margin-top: 2px;
+}
+
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordion-item {
+  background-color: #F4F6FA;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 24px 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.accordion-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+.accordion-icon {
+  font-size: 20px;
+  color: #1a1a1a;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.accordion-item.active .accordion-header {
+  padding-bottom: 15px;
+}
+
+.accordion-body {
+  padding: 0 30px 30px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.document-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+}
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+
+}
+
+.document-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.file-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 24px;
+}
+
+.document-name {
+  font-size: 16px;
+  color: #1a1a1a;
+  transition: color 0.2s ease;
+}
+
+.document-item:hover .document-name {
+  color: #8FA3D3;
+  cursor: pointer;
+}
+
+.download-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  transition: opacity 0.2s;
+}
+
+.download-btn:hover {
+  opacity: 0.6;
+}
+
+.empty-message {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  padding-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 28px;
+  }
+
+  .accordion-header {
+    padding: 20px;
+  }
+
+  .accordion-title {
+    font-size: 18px;
+  }
+
+  .accordion-body {
+    padding: 0 20px 20px;
+  }
+
+  .document-name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 24px;
+  }
+  
+  .accordion-header {
+    padding: 16px 20px;
+  }
+  
+  .accordion-title {
+    font-size: 16px;
+  }
+
+  .accordion-body {
+    padding: 0 20px 16px;
+  }
+}

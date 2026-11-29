@@ -229,3 +229,336 @@
   color: #2c2c2c;
   line-height: 1.5;
 }
+
+
+@media (max-width: 480px) {
+  .doctor-detail-container {
+    max-width: 420px;
+    padding: 16px 16px 60px 16px;
+  }
+
+  .doctor-detail-container .breadcrumbs {
+    font-size: 13px;
+    margin-bottom: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .doctor-detail-container .breadcrumbs span {
+    margin: 0 5px;
+  }
+
+  .doctor-detail-header-row {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .doctor-page-title {
+    font-size: 26px;
+  }
+
+  .doctor-page-title span {
+    font-size: 24px;
+  }
+
+  .doctor-page-name {
+    font-size: 22px;
+    text-align: left;
+    line-height: 1.3;
+  }
+
+  .doctor-main-section {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .doctor-left-column,
+  .doctor-right-column {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .doctor-main-photo img {
+    height: 360px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .btn-appointment {
+    padding: 14px;
+    font-size: 15px;
+    width: 100%;
+  }
+
+  .doctor-detail-bio {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .doctor-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .doc-metric-item {
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  .doc-metric-item:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .doc-metric-item h3 {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .doc-metric-item p {
+    font-size: 13px;
+  }
+
+  .directions-section {
+    margin-bottom: 40px;
+  }
+
+  .directions-section h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .directions-grid {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .direction-list-col {
+    width: 100%;
+  }
+
+  .direction-list-col p {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .collapsible-table-section {
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .table-toggle-header {
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .table-toggle-header h2 {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .table-arrow-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .registry-table th,
+  .registry-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .doctor-detail-container .results-section {
+    margin-top: 40px !important;
+  }
+
+  .doctor-detail-container .results-header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .doctor-detail-container .results-title {
+    font-size: 26px;
+  }
+
+  .doctor-detail-container .results-intro-text {
+    font-size: 18px;
+    line-height: 1.35;
+    text-indent: 95px;
+  }
+
+  .doctor-detail-container .categories-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+  }
+
+  .doctor-detail-container .categories-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .doctor-detail-container .tab-btn {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .doctor-detail-container .slider-slide-card {
+    min-width: 100%;
+    padding: 0 4px;
+  }
+
+  .doctor-detail-container .slider-slide-card img {
+    height: 320px;
+  }
+
+  .doctor-detail-container .slider-controls {
+    margin-top: 24px;
+  }
+
+  .doctor-detail-container .slider-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+}
+
+
+@media (min-width: 1281px) and (max-width: 1440px) {
+  .doctor-detail-container {
+    max-width: 1360px;
+    padding: 36px 32px 80px 32px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .doctor-detail-container {
+    max-width: 1180px;
+    padding: 32px 24px 70px 24px;
+  }
+  .doctor-page-title {
+    font-size: 34px;
+  }
+  .doctor-page-name {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .doctor-detail-container {
+    max-width: 980px;
+    padding: 28px 24px 60px 24px;
+  }
+  .doctor-detail-header-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .doctor-page-name {
+    text-align: left;
+    font-size: 28px;
+  }
+  .doctor-main-section {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .doctor-left-column {
+    width: 100%;
+    max-width: 380px;
+  }
+  .doctor-right-column {
+    width: 100%;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
+  .doctor-detail-container {
+    max-width: 740px;
+    padding: 24px 20px 60px 20px;
+  }
+  .doctor-detail-header-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .doctor-page-title {
+    font-size: 30px;
+  }
+  .doctor-page-name {
+    text-align: left;
+    font-size: 26px;
+  }
+  .doctor-main-section,
+  .directions-grid {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .doctor-left-column,
+  .doctor-right-column,
+  .direction-list-col {
+    width: 100%;
+  }
+  .table-toggle-header {
+    padding: 20px 24px;
+  }
+  .table-toggle-header h2 {
+    font-size: 20px;
+  }
+  .registry-table th,
+  .registry-table td {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+  .doctor-detail-container .slider-slide-card {
+    min-width: 50%;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+  .doctor-detail-container {
+    max-width: 580px;
+    padding: 20px 16px 50px 16px;
+  }
+  .doctor-detail-header-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .doctor-page-title {
+    font-size: 28px;
+  }
+  .doctor-page-name {
+    text-align: left;
+    font-size: 22px;
+  }
+  .doctor-main-section,
+  .directions-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .doctor-left-column,
+  .doctor-right-column,
+  .direction-list-col {
+    width: 100%;
+  }
+  .doctor-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .table-toggle-header {
+    padding: 16px 20px;
+  }
+  .table-toggle-header h2 {
+    font-size: 18px;
+  }
+  .registry-table th,
+  .registry-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+  .doctor-detail-container .slider-slide-card {
+    min-width: 100%;
+  }
+}

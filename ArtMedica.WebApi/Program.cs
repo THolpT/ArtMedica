@@ -50,6 +50,7 @@ builder.Services.AddAuthorization(options =>
 
 builder.Services.AddScoped<IAdminRegistry, AdminRegistry>();
 builder.Services.AddScoped<MediaStorageService>();
+builder.Services.AddScoped<DocumentStorageService>();
 
 builder.Services.AddControllersWithViews();
 
@@ -111,7 +112,6 @@ using (var scope = app.Services.CreateScope())
     if (app.Environment.IsDevelopment() || app.Environment.IsStaging())
     {
         await db.Database.MigrateAsync();
-        await DbSeeder.SeedAsync(db);
         logger.LogInformation("Database migrated and seeded");
     }
 

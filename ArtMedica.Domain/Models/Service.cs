@@ -31,12 +31,7 @@ public class Service
     [MaxLength(2000)]
     public string Description { get; set; }
 
-    [MaxLength(2000)]
-    public string Preparation { get; set; }
-
-    [DataType("Markdown")]
-    [MaxLength(2000)]
-    public string Types { get; set; }
+    public string Content {get;set;}
 
     [Required]
     public Guid CategoryId { get; set; }

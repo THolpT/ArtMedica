@@ -99,7 +99,10 @@ export function Stocks() {
               </div>
               <div>
                 <p className="stock_title">{card.title}</p>
-                <p className="stock_desc">{card.description}</p>
+                <div
+  className="stock_desc"
+  dangerouslySetInnerHTML={{ __html: card.description ?? "" }}
+/>
               </div>
               <p className="stock_bottom">
                 {new Date(card.date).toLocaleDateString("ru-RU")}

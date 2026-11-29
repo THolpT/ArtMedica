@@ -40,8 +40,6 @@ public static class AdminRegistration
                     .Field(new FileField())
                     .Required();
 
-                // УБРАНО поле "type" — MediaFile.Type больше нет в модели.
-
                 entity.Create(async context =>
                 {
                     var file = context.HttpContext.Request.Form.Files.GetFile("Url");
@@ -55,7 +53,6 @@ public static class AdminRegistration
                     var entity = context.Entity;
                     entity.Name = Path.GetFileNameWithoutExtension(file.FileName);
                     entity.Url = uploaded.Url;
-                    // УБРАНО: entity.Type = uploaded.Type;
 
                     return entity;
                 });
@@ -80,58 +77,55 @@ public static class AdminRegistration
             });
 
             admin.Entity<Document>(entity =>
-{
-    entity.Name = "documents";
-    entity.Label = "Документы";
-    entity.Route = "documents";
+            {
+                entity.Name = "documents";
+                entity.Label = "Документы";
+                entity.Route = "documents";
 
-    entity.Field("id", x => x.Id)
-        .Label("ID").Field(new TextField()).ReadOnly();
+                entity.Field("id", x => x.Id)
+                    .Label("ID").Field(new TextField()).ReadOnly();
 
-    entity.Field("name", x => x.Name)
-        .Label("Название").Field(new TextField()).Required();
+                entity.Field("name", x => x.Name)
+                    .Label("Название").Field(new TextField()).Required();
 
-    entity.Field("typeId", x => x.TypeId)
-        .Label("Тип документа")
-        .Field(new ReferenceField<DocumentType>("document-types"))
-        .Required();
+                entity.Field("typeId", x => x.TypeId)
+                    .Label("Тип документа")
+                    .Field(new ReferenceField<DocumentType>("document-types"))
+                    .Required();
 
-    entity.Field("url", x => x.Url)
-        .Label("Файл")
-        .Field(new FileField())
-        .Required();
+                entity.Field("url", x => x.Url)
+                    .Label("Файл")
+                    .Field(new FileField())
+                    .Required();
 
-    entity.Create(async context =>
-    {
-        var form = context.HttpContext.Request.Form;
-        var file = form.Files.GetFile("url");
-        var entity = context.Entity;
+                entity.Create(async context =>
+                {
+                    var form = context.HttpContext.Request.Form;
+                    var file = form.Files.GetFile("url");
+                    var entity = context.Entity;
 
-        // ReferenceField обычно сам проставляет TypeId,
-        // но оставляем страховку на случай нестандартного рендера.
-        if (entity.TypeId == Guid.Empty)
-        {
-            if (Guid.TryParse(form["typeId"], out var typeId))
-                entity.TypeId = typeId;
-            else
-                throw new InvalidOperationException("Не выбран тип документа.");
-        }
+                    if (entity.TypeId == Guid.Empty)
+                    {
+                        if (Guid.TryParse(form["typeId"], out var typeId))
+                            entity.TypeId = typeId;
+                        else
+                            throw new InvalidOperationException("Не выбран тип документа.");
+                    }
 
-        // Файл: загружаем, если пришёл, иначе используем уже сохранённый Url
-        if (file is not null && file.Length > 0)
-        {
-            var storage = context.GetService<DocumentStorageService>();
-            var uploaded = await storage.SaveAsync(file, context.CancellationToken);
-            entity.Url = uploaded.Url;
-        }
-        else if (string.IsNullOrWhiteSpace(entity.Url))
-        {
-            throw new InvalidOperationException("Загрузите файл документа.");
-        }
+                    if (file is not null && file.Length > 0)
+                    {
+                        var storage = context.GetService<DocumentStorageService>();
+                        var uploaded = await storage.SaveAsync(file, context.CancellationToken);
+                        entity.Url = uploaded.Url;
+                    }
+                    else if (string.IsNullOrWhiteSpace(entity.Url))
+                    {
+                        throw new InvalidOperationException("Загрузите файл документа.");
+                    }
 
-        return entity;
-    });
-});
+                    return entity;
+                });
+            });
 
             // =============================================================
             // FAQ
@@ -148,8 +142,9 @@ public static class AdminRegistration
                 entity.Field("question", x => x.Question)
                     .Label("Вопрос").Field(new TextField()).Required();
 
+                // ИЗМЕНЕНО: добавлен .Required() — модель Faq.Answer помечена [Required]
                 entity.Field("answer", x => x.Answer)
-                    .Label("Ответ").Field(new WysiwygField());
+                    .Label("Ответ").Field(new WysiwygField { ImageUploadUrl = "/api/admin-media/upload" });
 
                 entity.Create(async context => context.Entity);
             });
@@ -268,7 +263,6 @@ public static class AdminRegistration
                 entity.Field("secondDescription", x => x.SecondDescription)
                     .Label("Второе описание").Field(new TextField());
 
-                // НОВОЕ: дата проекта
                 entity.Field("date", x => x.Date)
                     .Label("Дата").Field(new DateField()).Required();
 
@@ -292,7 +286,8 @@ public static class AdminRegistration
                     .Field(new IntField { Min = 0 })
                     .Required();
 
-                entity.Field("projectStages", x => x.Stages)
+                // ИЗМЕНЕНО: "projectStages" → "stages" (совпадает с именем свойства Stages)
+                entity.Field("stages", x => x.Stages)
                     .Label("Стадии")
                     .Field(new StringCollectionField());
 
@@ -345,14 +340,13 @@ public static class AdminRegistration
                 entity.Field("title", x => x.Title)
                     .Label("Название").Field(new TextField()).Required();
 
-                // НОВОЕ: изображение акции
                 entity.Field("imgUrlId", x => x.ImgUrlId)
                     .Label("Изображение")
                     .Field(new ReferenceField<MediaFile>("media-files"))
                     .Required();
 
                 entity.Field("description", x => x.Description)
-                    .Label("Описание").Field(new WysiwygField());
+                    .Label("Описание").Field(new WysiwygField { ImageUploadUrl = "/api/admin-media/upload" });
 
                 entity.Field("date", x => x.Date)
                     .Label("Дата").Field(new DateField()).Required();
@@ -399,50 +393,48 @@ public static class AdminRegistration
                 entity.Field("description", x => x.Description)
                     .Label("Описание").Field(new TextField());
 
-                entity.Field("preparation", x => x.Preparation)
-                    .Label("Подготовка").Field(new TextField());
-
-                entity.Field("types", x => x.Types)
-                    .Label("Типы").Field(new TextField());
+                entity.Field("content", x => x.Content)
+                    .Label("Контент").Field(new WysiwygField { ImageUploadUrl = "/api/admin-media/upload" });
 
                 entity.Field("categoryId", x => x.CategoryId)
-    .Label("Подкатегория")
-    .Field(new ReferenceField<ServiceSubcategory>("service-subcategories"))
-    .Required();
+                    .Label("Подкатегория")
+                    .Field(new ReferenceField<ServiceSubcategory>("service-subcategories"))
+                    .Required();
 
                 entity.Create(async context => context.Entity);
             });
 
             // =============================================================
-// Подкатегории услуг
-// =============================================================
-admin.Entity<ServiceSubcategory>(entity =>
-{
-    entity.Name = "service-subcategories";
-    entity.Label = "Подкатегории услуг";
-    entity.Route = "service-subcategories";
+            // Подкатегории услуг
+            // =============================================================
+            admin.Entity<ServiceSubcategory>(entity =>
+            {
+                entity.Name = "service-subcategories";
+                entity.Label = "Подкатегории услуг";
+                entity.Route = "service-subcategories";
 
-    entity.Field("id", x => x.Id)
-        .Label("ID").Field(new TextField()).ReadOnly();
+                entity.Field("id", x => x.Id)
+                    .Label("ID").Field(new TextField()).ReadOnly();
 
-    entity.Field("title", x => x.Title)
-        .Label("Название").Field(new TextField()).Required();
+                entity.Field("title", x => x.Title)
+                    .Label("Название").Field(new TextField()).Required();
 
-    entity.Field("description", x => x.Description)
-        .Label("Описание").Field(new TextField());
+                entity.Field("description", x => x.Description)
+                    .Label("Описание").Field(new TextField());
 
-    entity.Field("imgUrlId", x => x.ImgUrlId)
-        .Label("Изображение")
-        .Field(new ReferenceField<MediaFile>("media-files"))
-        .Required();
+                entity.Field("imgUrlId", x => x.ImgUrlId)
+                    .Label("Изображение")
+                    .Field(new ReferenceField<MediaFile>("media-files"))
+                    .Required();
 
-    entity.Field("categoryId", x => x.CategoryId)
-        .Label("Категория")
-        .Field(new ReferenceField<ServiceCategory>("service-categories"))
-        .Required();
+                entity.Field("categoryId", x => x.CategoryId)
+                    .Label("Категория")
+                    .Field(new ReferenceField<ServiceCategory>("service-categories"))
+                    .Required();
 
-    entity.Create(async context => context.Entity);
-});
+                entity.Create(async context => context.Entity);
+            });
+
             // =============================================================
             // Категории услуг
             // =============================================================

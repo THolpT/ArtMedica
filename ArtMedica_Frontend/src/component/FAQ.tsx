@@ -70,13 +70,13 @@ export default function FAQPage() {
               </div>
 
               <div
-                className={`faq-answer-wrapper ${
-                  isOpen ? "faq-answer-wrapper--open" : ""
-                }`}
+                className={`faq-answer-wrapper ${isOpen ? "faq-answer-wrapper--open" : ""
+                  }`}
               >
-                <div className="faq-answer-content">
-                  <p>{item.answer}</p>
-                </div>
+                <div
+                  className="faq-answer-content"
+                  dangerouslySetInnerHTML={{ __html: item.answer }}
+                />
               </div>
             </div>
           );

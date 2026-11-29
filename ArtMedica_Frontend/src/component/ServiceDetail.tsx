@@ -21,6 +21,7 @@ interface ServiceDto {
   description?: string | null;
   preparation?: string | null;
   types?: string | null;
+  content?: string | null; // ← добавлено: HTML-контент из WysiwygField
   subcategoryId: string;
 }
 
@@ -213,17 +214,14 @@ export default function ServiceDetailPage() {
               </section>
             )}
 
-            {activeService.types && (
-              <section className="svc-section svc-section-types">
-                <h2 className="svc-h2">Виды процедуры</h2>
-                <p className="svc-text">{activeService.types}</p>
-              </section>
-            )}
-
-            {activeService.preparation && (
-              <section className="svc-section svc-section-preparation">
-                <h2 className="svc-h2">Подготовка к операции</h2>
-                <p className="svc-text">{activeService.preparation}</p>
+            {/* ─── HTML-контент из WysiwygField ─── */}
+            {activeService.content && (
+              <section className="svc-section svc-section-content">
+                <h2 className="svc-h2">Описание</h2>
+                <div
+                  className="svc-text svc-text-html"
+                  dangerouslySetInnerHTML={{ __html: activeService.content }}
+                />
               </section>
             )}
 

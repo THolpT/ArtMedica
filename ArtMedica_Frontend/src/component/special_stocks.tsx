@@ -121,7 +121,10 @@ export function SpecialStocks() {
         </div>
 
         <div className="promo-detail-content">
-          <p className="promo-detail-text">{promo.description}</p>
+          <div
+  className="promo-detail-text"
+  dangerouslySetInnerHTML={{ __html: promo.description ?? "" }}
+/>
           <p className="promo-detail-date">
             {new Date(promo.date).toLocaleDateString("ru-RU")}
           </p>
@@ -155,7 +158,10 @@ export function SpecialStocks() {
               </div>
               <div>
                 <p className="stock_title">{card.title}</p>
-                <p className="stock_desc">{card.description}</p>
+                <div
+  className="stock_desc"
+  dangerouslySetInnerHTML={{ __html: card.description ?? "" }}
+/>
               </div>
               <p className="stock_bottom">
                 {new Date(card.date).toLocaleDateString("ru-RU")}

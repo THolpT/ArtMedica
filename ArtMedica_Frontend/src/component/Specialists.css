@@ -138,7 +138,169 @@
   margin: 0;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 480px) {
+  .specialists-container {
+    max-width: 420px;
+    padding: 16px 16px 60px 16px;
+  }
+
+  .specialists-container .breadcrumbs {
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  .specialists-container .breadcrumbs a {
+    color: #7a7a7a;
+    text-decoration: none;
+  }
+
+  .specialists-container .breadcrumbs span {
+    margin: 0 6px;
+  }
+
+  .specialists-header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .specialists-title {
+    font-size: 26px;
+    color: #91B5D5;
+  }
+
+  .specialists-intro-text {
+    font-size: 18px;
+    line-height: 1.35;
+    text-indent: 95px; 
+    color: #1a1a1a;
+  }
+
+  .specialists-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .specialists-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spec-tab-btn {
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 6px;
+  }
+
+  .specialists-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .doctor-card {
+    flex-direction: column;
+    background: #F4F7FC; 
+    border-radius: 14px;
+    padding: 16px;
+    height: auto;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .doctor-photo {
+    width: 100%;
+    height: 360px;
+  }
+
+  .doctor-photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .doctor-info-body {
+    width: 100%;
+    padding: 0;
+    height: auto;
+  }
+
+  .doctor-info-header {
+    margin-bottom: 10px;
+  }
+
+  .doctor-badge {
+    font-size: 13px;
+    color: #555555;
+  }
+
+  .doctor-arrow {
+    font-size: 18px;
+  }
+
+  .doctor-name {
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+  }
+
+  .doctor-description {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #333333;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1440px) {
+  .specialists-container {
+    max-width: 1360px;
+    padding: 36px 32px 80px 32px;
+  }
+  .specialists-intro-text {
+    font-size: 26px;
+    max-width: 780px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .specialists-container {
+    max-width: 1180px;
+    padding: 32px 24px 70px 24px;
+  }
+  .specialists-title {
+    font-size: 34px;
+  }
+  .specialists-intro-text {
+    font-size: 22px;
+    max-width: 680px;
+  }
+  .doctor-card {
+    height: 340px;
+    gap: 20px;
+  }
+  .doctor-name {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .specialists-container {
+    max-width: 980px;
+    padding: 28px 24px 60px 24px;
+  }
+  .specialists-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .specialists-intro-text {
+    font-size: 22px;
+  }
   .specialists-grid {
     grid-template-columns: 1fr;
   }
@@ -146,3 +308,71 @@
     height: auto;
   }
 }
+
+@media (min-width: 601px) and (max-width: 768px) {
+  .specialists-container {
+    max-width: 740px;
+    padding: 24px 20px 60px 20px;
+  }
+  .specialists-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .specialists-title {
+    font-size: 30px;
+  }
+  .specialists-intro-text {
+    font-size: 20px;
+  }
+  .specialists-grid {
+    grid-template-columns: 1fr;
+  }
+  .doctor-card {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+  }
+  .doctor-photo,
+  .doctor-info-body {
+    width: 100%;
+  }
+  .doctor-photo img {
+    max-height: 450px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+  .specialists-container {
+    max-width: 580px;
+    padding: 20px 16px 50px 16px;
+  }
+  .specialists-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .specialists-title {
+    font-size: 28px;
+  }
+  .specialists-intro-text {
+    font-size: 18px;
+  }
+  .specialists-grid {
+    grid-template-columns: 1fr;
+  }
+  .doctor-card {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+  .doctor-photo,
+  .doctor-info-body {
+    width: 100%;
+  }
+  .doctor-photo img {
+    max-height: 400px;
+  }
+  .doctor-name {
+    font-size: 24px;
+  }
+}
+

@@ -118,19 +118,26 @@ export default function AboutPage() {
     });
   };
 
-  const sortedClinicDirections = [
-    ...DEP_CLINIC_ORDER.filter((title) =>
-      categories.some((c) => c.title.toLowerCase().includes(title.toLowerCase()))
-    ),
-    ...categories
-      .map((c) => c.title)
-      .filter(
-        (title) =>
-          !DEP_CLINIC_ORDER.some((t) =>
-            title.toLowerCase().includes(t.toLowerCase())
-          )
-      ),
-  ];
+  const sortedClinicDirections: ApiCategoryWithServices[] = (() => {
+    const seen = new Set<string>();
+    const result: ApiCategoryWithServices[] = [];
+
+    for (const title of DEP_CLINIC_ORDER) {
+      const match = categories.find(
+        (c) =>
+          !seen.has(c.id) &&
+          c.title.toLowerCase().includes(title.toLowerCase())
+      );
+      if (match) {
+        result.push(match);
+        seen.add(match.id);
+      }
+    }
+    for (const c of categories) {
+      if (!seen.has(c.id)) result.push(c);
+    }
+    return result;
+  })();
 
   return (
     <main className="about-container">
@@ -190,9 +197,11 @@ export default function AboutPage() {
             {sortedClinicDirections.length === 0 && (
               <li className="dep-empty">Загрузка…</li>
             )}
-            {sortedClinicDirections.map((title, i) => (
-              <li key={`${title}-${i}`}>
-                <span className="arrow">↗</span> {title}
+            {sortedClinicDirections.map((cat) => (
+              <li key={cat.id}>
+                <Link to={`/services/${cat.id}`} className="dep-link">
+                  <span className="arrow">↗</span> {cat.title}
+                </Link>
               </li>
             ))}
           </ul>
@@ -217,7 +226,7 @@ export default function AboutPage() {
             «Доступная пластическая хирургия из Милана».
           </p>
           <div className="dep-footer-row">
-            <button className="btn-more">Подробнее</button>
+            <Link to="/services" className="btn-more">Подробнее</Link>
             <div className="dep-legal-links">
               <a href="#" target="_blank" rel="noreferrer">
                 Сайт Министерства здравоохранения Российской Федерации

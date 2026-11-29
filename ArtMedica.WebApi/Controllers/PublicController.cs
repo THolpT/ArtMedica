@@ -11,11 +11,13 @@ namespace ArtMedica.Api.Controllers;
 public class PublicController : ControllerBase
 {
     private readonly ApplicationDbContext _db;
+private readonly IWebHostEnvironment _env;
 
-    public PublicController(ApplicationDbContext db)
-    {
-        _db = db;
-    }
+public PublicController(ApplicationDbContext db, IWebHostEnvironment env)
+{
+    _db = db;
+    _env = env;
+}
 
     // GET api/public/service-categories
 [HttpGet("service-categories")]
@@ -126,8 +128,7 @@ public async Task<ActionResult<IEnumerable<SubcategoryWithServicesDto>>> GetSubc
                     DisplayTitle = x.DisplayTitle,
                     TechnicalTitle = x.TechnicalTitle,
                     Description = x.Description,
-                    Preparation = x.Preparation,
-                    Types = x.Types,
+                    Content = x.Content,
                     SubcategoryId = x.CategoryId
                 })
                 .ToList()
@@ -161,13 +162,30 @@ public async Task<ActionResult<IEnumerable<ServiceDto>>> GetServices(
             DisplayTitle = s.DisplayTitle,
             TechnicalTitle = s.TechnicalTitle,
             Description = s.Description,
-            Preparation = s.Preparation,
-            Types = s.Types,
+            Content = s.Content,
             SubcategoryId = s.CategoryId
         })
         .ToListAsync();
 
     return Ok(services);
+}
+
+[HttpGet("documents/{id:guid}/download")]
+public async Task<IActionResult> DownloadDocument(Guid id, CancellationToken ct)
+{
+    var doc = await _db.Documents.AsNoTracking().FirstOrDefaultAsync(d => d.Id == id, ct);
+    if (doc is null) return NotFound();
+
+    var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
+    var relative = doc.Url.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+    var fullPath = Path.Combine(webRoot, relative);
+    if (!System.IO.File.Exists(fullPath)) return NotFound();
+
+    var fileName = doc.Name.EndsWith(Path.GetExtension(doc.Url), StringComparison.OrdinalIgnoreCase)
+        ? doc.Name
+        : $"{doc.Name}{Path.GetExtension(doc.Url)}";
+
+    return PhysicalFile(fullPath, "application/octet-stream", fileName);
 }
 
     // GET api/public/services/{serviceId}/operation-results

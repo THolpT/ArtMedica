@@ -24,6 +24,7 @@ import NewsDetailPage from './component/NewsDetail.tsx';
 import PlasticSurgeryPage from './component/PlasticSurgery.tsx';
 import ServiceDetailPage from './component/ServiceDetail.tsx';
 import SubcategoryServicesPage from './component/SubcategoriesPage.tsx';
+import Documents from './component/Documents.tsx';
 
 function DefaultLayout() {
   return (
@@ -62,6 +63,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/services/:categoryId" element={<PlasticSurgeryPage />} />
           <Route path="/services/:categoryId/:subcategoryId" element={<SubcategoryServicesPage />} />
           <Route path="/services/:categoryId/:subcategoryId/:serviceId?" element={<ServiceDetailPage />} />
+          <Route path="/documents" element={<Documents />} />
         </Route>
         <Route path="*" element={<div style={{ padding: 40 }}>Страница не найдена</div>} />
       </Routes>

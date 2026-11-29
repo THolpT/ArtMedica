@@ -256,8 +256,6 @@ modelBuilder.Entity<ServiceSubcategory>(builder =>
         builder.Property(x => x.DisplayTitle).IsRequired().HasMaxLength(200);
         builder.Property(x => x.TechnicalTitle).IsRequired().HasMaxLength(200);
         builder.Property(x => x.Description).HasMaxLength(2000);
-        builder.Property(x => x.Preparation).HasMaxLength(2000);
-        builder.Property(x => x.Types).HasMaxLength(2000);
     });
 }
     // ========================================================================

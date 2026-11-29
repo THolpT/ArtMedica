@@ -55,7 +55,11 @@ export const Services = () => {
 
         <section className="services-grid">
           {categories.map((service) => (
-            <article key={service.id} className="service-card">
+            <Link
+              to={`/services/${service.id}`}
+              key={service.id}
+              className="service-card"
+            >
               <div className="service-image-wrapper">
                 <img
                   src={mediaUrl(service.imgUrl?.url)}
@@ -68,7 +72,7 @@ export const Services = () => {
               <p className="service-description">
                 Создаем молодость и поддерживаем вашу естественную красоту
               </p>
-            </article>
+            </Link>
           ))}
         </section>
       </div>
