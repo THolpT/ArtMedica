@@ -144,14 +144,14 @@ export function Index() {
           const services = categories.flatMap((c) => c.services).slice(0, 6);
           const arrays = await Promise.all(
             services.map((s) =>
-              apiGet<ApiOperationResult[]>(`/api/public/services/${s.id}/operation-results`)
+              apiGet<ApiOperationResult[]>(`/public/services/${s.id}/operation-results`)
                 .catch(() => [] as ApiOperationResult[])
             )
           );
           setResults(arrays.flat());
         } else {
           const data = await apiGet<ApiOperationResult[]>(
-            `/api/public/services/${activeResultCategory}/operation-results`
+            `/public/services/${activeResultCategory}/operation-results`
           );
           setResults(data);
         }
