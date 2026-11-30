@@ -76,22 +76,15 @@ export function Stocks() {
         {currentCards.map((card) => (
           <Link to={`/stocks/${card.id}`} className="stocks" key={card.id}>
               <img
-    src={mediaUrl(card.imgUrl?.url) || Stock}
-    alt={card.title}
-    loading="lazy"
-    style={{
-      width: 400,
-      height: 520,
-      objectFit: "cover",
-      objectPosition: "center",
-      display: "block",
-      borderRadius: "12px 12px 0 0", // если карточка со скруглением сверху
-    }}
-    onError={(e) => {
-      e.currentTarget.onerror = null;
-      e.currentTarget.src = Stock;
-    }}
-  />
+  src={mediaUrl(card.imgUrl?.url) || Stock}
+  alt={card.title}
+  loading="lazy"
+  className="stock_img"
+  onError={(e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = Stock;
+  }}
+/>
             <div className="beet">
               <div className="stock_top">
                 <p>Акции</p>
