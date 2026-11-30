@@ -107,55 +107,6 @@ button:hover {
     padding: 0 15px;
 }
 
-.stock_img {
-  width: 400px;
-  height: 520px;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  border-radius: 12px;
-  flex-shrink: 0; /* картинка не сжимается */
-}
-
-.beet {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex: 1;            /* занимает оставшееся место */
-  min-width: 0;       /* критично: позволяет тексту переноситься, а не вылезать */
-  min-height: 0;
-  overflow: hidden;   /* обрезаем всё, что вылезает */
-}
-
-.stock_desc {
-  font-size: 20px;
-  display: -webkit-box;
-  -webkit-line-clamp: 6;      /* максимум 6 строк */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-word;
-}
-
-.stock_desc * {
-  margin: 0;                   /* убираем внешние отступы у вставленного HTML */
-}
-
-.stock_title {
-  font-size: 36px;
-  word-break: break-word;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.stock_bottom {
-  display: flex;
-  font-size: 20px;
-  color: #91B5D5;
-  margin-top: auto;   /* всегда прижата к низу */
-}
-
 @media (max-width: 1440px) {
     .stocks {
         width: 100%;

@@ -274,6 +274,53 @@
   box-sizing: border-box;
 }
 
+.news-card.card-featured {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: row;
+  gap: 40px;              /* вместо 82px */
+  background: #ffffff;
+  align-items: stretch;
+  min-height: 410px;      /* min-height вместо height */
+  height: auto;
+}
+
+.card-featured-body {
+  width: 50%;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* шапка сверху, описание снизу */
+  height: auto;
+  box-sizing: border-box;
+  min-width: 0;           /* чтобы текст мог сжиматься */
+}
+
+.card-featured-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;    /* вместо 100px */
+}
+
+.card-featured .card-heading {
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0 0 16px 0;     /* вместо -100px */
+}
+
+.card-featured .card-excerpt {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555;
+  /* при необходимости ограничить: */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 @media (max-width: 480px) {
   .news-container {
