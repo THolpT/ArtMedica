@@ -60,7 +60,7 @@ export default function AboutPage() {
 
   // загружаем категории с услугами один раз
   useEffect(() => {
-    apiGet<ApiCategoryWithServices[]>("/api/public/services/by-categories")
+    apiGet<ApiCategoryWithServices[]>("/public/services/by-categories")
       .then((list) => {
         setCategories(list);
 
@@ -86,14 +86,14 @@ export default function AboutPage() {
           const arrays = await Promise.all(
             services.map((s) =>
               apiGet<ApiOperationResult[]>(
-                `/api/public/services/${s.id}/operation-results`
+                `/public/services/${s.id}/operation-results`
               ).catch(() => [] as ApiOperationResult[])
             )
           );
           setResults(arrays.flat());
         } else {
           const data = await apiGet<ApiOperationResult[]>(
-            `/api/public/services/${activeResultCategory}/operation-results`
+            `/public/services/${activeResultCategory}/operation-results`
           );
           setResults(data);
         }
