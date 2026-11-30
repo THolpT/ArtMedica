@@ -41,7 +41,7 @@ const Prices = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    apiGet<ApiCategoryWithServices[]>("/api/public/services/by-categories")
+    apiGet<ApiCategoryWithServices[]>("/public/services/by-categories")
       .then((data) => {
         setCategories(data);
         // Открываем первую категорию с услугами — чтобы страница не выглядела пустой
