@@ -103,11 +103,11 @@ export function Index() {
       try {
         const [catsWithServices, specialistsList, departments, projectsList, casesList] =
           await Promise.all([
-            apiGet<ApiCategoryWithServices[]>("/api/public/services/by-categories"),
-            apiGet<ApiSpecialist[]>("/api/public/specialists"),
-            apiGet<string[]>("/api/public/specialists/departments"),
-            apiGet<ApiProject[]>("/api/public/projects"),
-            apiGet<ApiCase[]>("/api/public/cases"),
+            apiGet<ApiCategoryWithServices[]>("/public/services/by-categories"),
+            apiGet<ApiSpecialist[]>("/public/specialists"),
+            apiGet<string[]>("/public/specialists/departments"),
+            apiGet<ApiProject[]>("/public/projects"),
+            apiGet<ApiCase[]>("/public/cases"),
           ]);
 
         setCategories(catsWithServices);
