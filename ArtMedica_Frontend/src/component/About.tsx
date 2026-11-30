@@ -60,7 +60,7 @@ export default function AboutPage() {
 
   // загружаем категории с услугами один раз
   useEffect(() => {
-    apiGet<ApiCategoryWithServices[]>("/public/services/by-categories")
+    apiGet<ApiCategoryWithServices[]>("/public/service-subcategories/with-services")
       .then((list) => {
         setCategories(list);
 
